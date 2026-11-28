@@ -80,6 +80,17 @@ def simular(processos, algoritmo, quantum):
     return ciclo, ciclos_ocupada
 
 
+def calcular_metricas(processos, total_ciclos, ciclos_ocupada):
+    retornos = [p["termino"] - p["ci"] for p in processos]
+    return {
+        "retornos": retornos,
+        "vazao": len(processos) / total_ciclos,
+        "tempo_retorno_medio": sum(retornos) / len(retornos),
+        "tempo_resposta_medio": sum(retornos) / len(retornos),
+        "utilizacao_cpu": ciclos_ocupada / total_ciclos,
+    }
+
+
 def main():
     uso = "Uso: python simulador.py <arquivo> pcps\n     python simulador.py <arquivo> rr <quantum>"
     if len(sys.argv) < 3 or sys.argv[2] not in ("pcps", "rr"):
@@ -98,20 +109,20 @@ def main():
         sys.exit(f"Arquivo nao encontrado: {caminho}")
 
     total_ciclos, ciclos_ocupada = simular(processos, algoritmo, quantum)
-    retornos = [p["termino"] - p["ci"] for p in processos]
+    metricas = calcular_metricas(processos, total_ciclos, ciclos_ocupada)
 
     print()
     print(f"Algoritmo: {algoritmo}" + (f" | Quantum: {quantum}" if quantum else ""))
     print(f"Total de ciclos: {total_ciclos}")
     print()
     print("Processo | CI | Termino | Tempo de retorno")
-    for processo, retorno in zip(processos, retornos):
+    for processo, retorno in zip(processos, metricas["retornos"]):
         print(f"P{processo['id']:<7} | {processo['ci']:<2} | {processo['termino']:<7} | {retorno}")
     print()
-    print(f"Vazao (processos/ciclo): {len(processos) / total_ciclos:.4f}")
-    print(f"Tempo de retorno medio: {sum(retornos) / len(retornos):.4f}")
-    print(f"Tempo de resposta medio: {sum(retornos) / len(retornos):.4f}")
-    print(f"Utilizacao da CPU: {ciclos_ocupada / total_ciclos * 100:.2f}%")
+    print(f"Vazao (processos/ciclo): {metricas['vazao']:.4f}")
+    print(f"Tempo de retorno medio: {metricas['tempo_retorno_medio']:.4f}")
+    print(f"Tempo de resposta medio: {metricas['tempo_resposta_medio']:.4f}")
+    print(f"Utilizacao da CPU: {metricas['utilizacao_cpu'] * 100:.2f}%")
 
 
 if __name__ == "__main__":
