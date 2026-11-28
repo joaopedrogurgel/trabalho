@@ -71,7 +71,7 @@ Alunos: Joao Pedro Medeiros Gurgel (RA 145118) / Aluno2 (RA XXXXXX)
    TCPUi : ciclos de clock que o processo precisa na CPU
    TESi  : ciclos de clock que o processo gasta na E/S
 
-   - Cada linha começa e termina com uma rajada de CPU, portanto a
+   - Cada linha começa e termina com um tempo de CPU (TCPU), portanto a
      quantidade de valores depois do ":" é sempre ímpar.
    - As linhas não são numeradas (a numeração da Figura 1 do enunciado
      foi considerada apenas numeração da figura).
@@ -90,10 +90,10 @@ Alunos: Joao Pedro Medeiros Gurgel (RA 145118) / Aluno2 (RA XXXXXX)
    Arquivos de entrada incluídos na pasta "entradas":
 
       exemplo_figura1.txt : exemplo da Figura 1 do enunciado
-      cpu_bound.txt       : processos orientados à CPU (rajadas de CPU
-                            longas e poucas E/S)
-      io_bound.txt        : processos orientados à E/S (rajadas de CPU
-                            curtas e muitas E/S)
+      cpu_bound.txt       : processos orientados à CPU (surtos de CPU
+                            longos e poucas E/S)
+      io_bound.txt        : processos orientados à E/S (surtos de CPU
+                            curtos e muitas E/S)
       misto.txt           : mistura de processos CPU-bound e I/O-bound
 
 
@@ -122,7 +122,7 @@ Alunos: Joao Pedro Medeiros Gurgel (RA 145118) / Aluno2 (RA XXXXXX)
      processo usa seu próprio dispositivo).
    - Um processo pode executar no mesmo ciclo em que chega (CI) ou em
      que termina sua E/S, se a CPU estiver livre.
-   - A E/S começa a contar no ciclo seguinte ao fim da rajada de CPU.
+   - A E/S começa a contar no ciclo seguinte ao fim do surto de CPU.
    - Quando vários eventos ocorrem no mesmo ciclo, a ordem de entrada
      na fila de prontos é: chegada de novos processos, fim de E/S e,
      por último, o processo que sofreu preempção por fim de quantum.

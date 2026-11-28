@@ -8,14 +8,14 @@ def ler_arquivo(caminho):
             if not linha.strip():
                 continue
             try:
-                ci, texto_rajadas = linha.split(":")
+                ci, texto_tempos = linha.split(":")
                 ci = int(ci)
-                rajadas = [int(valor) for valor in texto_rajadas.split(",")]
+                tempos = [int(valor) for valor in texto_tempos.split(",")]
             except ValueError:
                 sys.exit(f"Erro na linha {numero_linha}: formato esperado <CI>: <TCPU1>, <TES1>, ..., <TCPUN>")
-            if len(rajadas) % 2 == 0:
-                sys.exit(f"Erro na linha {numero_linha}: o processo deve terminar com uma rajada de CPU")
-            processos.append({"id": numero_linha, "ci": ci, "rajadas": rajadas, "estado": "novo", "termino": None})
+            if len(tempos) % 2 == 0:
+                sys.exit(f"Erro na linha {numero_linha}: o processo deve terminar com um tempo de CPU (TCPU)")
+            processos.append({"id": numero_linha, "ci": ci, "tempos": tempos, "estado": "novo", "termino": None})
     return processos
 
 
@@ -35,8 +35,8 @@ def simular(processos, algoritmo, quantum):
                 prontos.append(processo)
 
         for processo in bloqueados[:]:
-            if processo["rajadas"][0] == 0:
-                processo["rajadas"].pop(0)
+            if processo["tempos"][0] == 0:
+                processo["tempos"].pop(0)
                 processo["estado"] = "pronto"
                 bloqueados.remove(processo)
                 prontos.append(processo)
@@ -57,16 +57,16 @@ def simular(processos, algoritmo, quantum):
         print(f"Ciclo {ciclo}: CPU={cpu} | Prontos={fila} | E/S={es}")
 
         if executando:
-            executando["rajadas"][0] -= 1
+            executando["tempos"][0] -= 1
             quantum_usado += 1
             ciclos_ocupada += 1
 
         for processo in bloqueados:
-            processo["rajadas"][0] -= 1
+            processo["tempos"][0] -= 1
 
-        if executando and executando["rajadas"][0] == 0:
-            executando["rajadas"].pop(0)
-            if executando["rajadas"]:
+        if executando and executando["tempos"][0] == 0:
+            executando["tempos"].pop(0)
+            if executando["tempos"]:
                 executando["estado"] = "bloqueado"
                 bloqueados.append(executando)
             else:
