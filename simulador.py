@@ -15,7 +15,11 @@ def ler_arquivo(caminho):
                 sys.exit(f"Erro na linha {numero_linha}: formato esperado <CI>: <TCPU1>, <TES1>, ..., <TCPUN>")
             if len(tempos) % 2 == 0:
                 sys.exit(f"Erro na linha {numero_linha}: o processo deve terminar com um tempo de CPU (TCPU)")
+            if ci < 0 or any(tempo <= 0 for tempo in tempos):
+                sys.exit(f"Erro na linha {numero_linha}: o CI deve ser >= 0 e os tempos devem ser maiores que zero")
             processos.append({"id": numero_linha, "ci": ci, "tempos": tempos, "estado": "novo", "termino": None})
+    if not processos:
+        sys.exit("Erro: o arquivo nao contem processos")
     return processos
 
 
@@ -34,8 +38,8 @@ def simular(processos, algoritmo, quantum):
                 processo["estado"] = "pronto"
                 prontos.append(processo)
 
-        for processo in bloqueados[:]:
-            if processo["tempos"][0] == 0:
+        for processo in processos:
+            if processo["estado"] == "bloqueado" and processo["tempos"][0] == 0:
                 processo["tempos"].pop(0)
                 processo["estado"] = "pronto"
                 bloqueados.remove(processo)
@@ -99,9 +103,12 @@ def main():
     caminho, algoritmo = sys.argv[1], sys.argv[2]
     quantum = None
     if algoritmo == "rr":
-        if len(sys.argv) < 4 or not sys.argv[3].isdigit() or int(sys.argv[3]) == 0:
+        try:
+            quantum = int(sys.argv[3])
+        except (IndexError, ValueError):
+            quantum = 0
+        if quantum <= 0:
             sys.exit(f"O round-robin precisa de um quantum inteiro maior que zero.\n{uso}")
-        quantum = int(sys.argv[3])
 
     try:
         processos = ler_arquivo(caminho)
@@ -115,9 +122,9 @@ def main():
     print(f"Algoritmo: {algoritmo}" + (f" | Quantum: {quantum}" if quantum else ""))
     print(f"Total de ciclos: {total_ciclos}")
     print()
-    print("Processo | CI | Termino | Tempo de retorno")
+    print("Processo | CI    | Termino | Tempo de retorno")
     for processo, retorno in zip(processos, metricas["retornos"]):
-        print(f"P{processo['id']:<7} | {processo['ci']:<2} | {processo['termino']:<7} | {retorno}")
+        print(f"P{processo['id']:<7} | {processo['ci']:<5} | {processo['termino']:<7} | {retorno}")
     print()
     print(f"Vazao (processos/ciclo): {metricas['vazao']:.4f}")
     print(f"Tempo de retorno medio: {metricas['tempo_retorno_medio']:.4f}")

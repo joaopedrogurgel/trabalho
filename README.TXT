@@ -76,6 +76,8 @@ Alunos: Joao Pedro Medeiros Gurgel (RA 145118) / Aluno2 (RA XXXXXX)
    - As linhas não são numeradas (a numeração da Figura 1 do enunciado
      foi considerada apenas numeração da figura).
    - Linhas vazias são ignoradas.
+   - O CI deve ser maior ou igual a zero e todos os tempos (TCPU e TES)
+     devem ser maiores que zero.
    - Se alguma linha estiver fora do formato, o simulador para e informa
      o número da linha.
 
