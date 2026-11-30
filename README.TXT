@@ -1,7 +1,7 @@
 SIMULADOR DE ESCALONADOR DE PROCESSOS
 Sistemas Operacionais - Prof. Nilton Luiz Queiroz Junior - UEM
 
-Alunos: Joao Pedro Medeiros Gurgel (RA 145118) / Aluno2 (RA XXXXXX)
+Alunos: Joao Pedro Medeiros Gurgel (RA 145118) / Pedro Henrique Nishida Sarri (RA 145114)
 
 
 1. DESCRIÇÃO
@@ -19,10 +19,8 @@ Alunos: Joao Pedro Medeiros Gurgel (RA 145118) / Aluno2 (RA XXXXXX)
 2. REQUISITOS
 
    - Python 3.6 ou superior.
-   - Não é preciso instalar nenhuma biblioteca.
+   - Como escolha da nossa equipe, escolhemos usar so bibliotecas nativas.Não é preciso instalar nenhuma biblioteca.
    - Não há etapa de compilação (Python é interpretado).
-
-
 3. EXECUÇÃO (PASSO A PASSO)
 
    1) Abra um terminal na pasta do trabalho (onde está o simulador.py).

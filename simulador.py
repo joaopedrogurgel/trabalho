@@ -1,3 +1,7 @@
+# USO DE IA (Claude, Anthropic)
+# Como foi usada: a IA foi usada como orientador e auxiliador, ajudando na validacao dos algoritmos e dos exemplos.
+# Além disso, foi utilizada para auxilio de funcoes auxiliares, tais como ler_arquivo e na formatacao dos documentos.
+
 import sys
 
 
